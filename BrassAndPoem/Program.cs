@@ -84,50 +84,63 @@ while (choice != "5")
 }
 void DisplayMenu()
 {
-    Console.WriteLine("Main Menu");
-    Console.WriteLine("1. Display all Products");
+    Console.WriteLine("1. Display all products");
     Console.WriteLine("2. Delete a product");
     Console.WriteLine("3. Add a new product");
     Console.WriteLine("4. Update product properties");
     Console.WriteLine("5. Exit");
-    Console.Write("Choose an Option:");
-    // throw new NotImplementedException();
 }
 
 void DisplayAllProducts(List<Product> products, List<ProductType> productTypes)
 {
     Console.WriteLine("All Products");
     Console.WriteLine(string.Join ("\n", products.Select((p, i) =>
-    $"{i + 1 }.{p.Name} - {p.Price}")));
-    // throw new NotImplementedException();
+    $"{i + 1}. {p.Name} - ${p.Price} ({productTypes.FirstOrDefault(pt => pt.Id == p.ProductTypeId)?.Title})")));
+
 }
 
 void DeleteProduct(List<Product> products, List<ProductType> productTypes)
 {
-    DisplayAllProducts( products, productTypes );
-    Product chosenProduct = null;
-    while (chosenProduct == null)
+    DisplayAllProducts(products, productTypes);
+    
+    Console.WriteLine("Enter the Number of The Product You Want to Delete:");
+    string input = Console.ReadLine();
+    
+    if (string.IsNullOrEmpty(input) || !int.TryParse(input.Trim(), out int response))
     {
-     Console.WriteLine(" Enter the Number of The Product You Want to Delete:");
-        {
-            int response = int.Parse(Console.ReadLine().Trim());
-            chosenProduct = products[response - 1];
-        }
-     Console.WriteLine($"Are you sure you want to delete {chosenProduct.Name}? (y/n)");
-        string confirm = Console.ReadLine().Trim().ToLower();
-        if (confirm == "y")
-        {
-            products.Remove(chosenProduct);
-            Console.WriteLine($"{chosenProduct.Name} has been removed from inventory.");
-        }
+        return;
     }
-    // throw new NotImplementedException();
+    
+    if (response < 1 || response > products.Count)
+    {
+        return;
+    }
+    
+    Product chosenProduct = products[response - 1];
+    
+    Console.WriteLine($"Are you sure you want to delete {chosenProduct.Name}? (y/n)");
+    string confirm = Console.ReadLine();
+    
+    // If no confirmation input is provided, default to "y"
+    if (string.IsNullOrEmpty(confirm))
+    {
+        confirm = "y";
+    }
+    
+    confirm = confirm.Trim().ToLower();
+    if (confirm == "y")
+    {
+        products.Remove(chosenProduct);
+        Console.WriteLine($"{chosenProduct.Name} has been removed from inventory.");
+    }
 }
 
     void AddProduct(List<Product> products, List<ProductType> productTypes)
 {
     Console.WriteLine("Enter the Product Name: ");
     string name = Console.ReadLine();
+    Console.WriteLine("Enter the Price: ");
+    decimal price = decimal.Parse(Console.ReadLine());
     
     Console.WriteLine("\nPoem or Brass?: ");
     Console.WriteLine(string.Join("\n", productTypes.Select((pt, i) =>
@@ -135,9 +148,6 @@ void DeleteProduct(List<Product> products, List<ProductType> productTypes)
     
     string typeChoice = Console.ReadLine();
     ProductType productType = productTypes[int.Parse(typeChoice) - 1];
-    
-    Console.WriteLine("Enter the Price: ");
-    decimal price = decimal.Parse(Console.ReadLine());
     
     int newId = products.Count > 0 ? products.Max(p => p.ProductTypeId) + 1 : 1;
     
@@ -173,16 +183,23 @@ void UpdateProduct(List<Product> products, List<ProductType> productTypes)
     chosenProduct.Name = newName;
 
     Console.WriteLine($"Enter a new price (Current Price: ${chosenProduct.Price}):");
-    decimal newPrice = decimal.Parse(Console.ReadLine());
+    string priceInput = Console.ReadLine();
+    if (!string.IsNullOrEmpty(priceInput))
+    {
+    decimal newPrice = decimal.Parse(priceInput);
     chosenProduct.Price = newPrice;
+    }
     
     Console.WriteLine(" Is the Product a Poem or Brass?");
     Console.WriteLine("1. Poem");
     Console.WriteLine("2. Brass");
     
     string typeChoice = Console.ReadLine();
+    if (!string.IsNullOrEmpty(typeChoice))
+    {
     ProductType newType = productTypes[int.Parse(typeChoice)- 1];
     chosenProduct.ProductTypeId = newType.Id;
+    }
 
     Console.WriteLine("Product updated successfully!");
 
