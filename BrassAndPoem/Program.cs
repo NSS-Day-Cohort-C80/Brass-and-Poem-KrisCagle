@@ -93,7 +93,7 @@ void DisplayMenu()
 void DisplayAllProducts(List<Product> products, List<ProductType> productTypes)
 {
     Console.WriteLine("All Products");
-    int index = 1;
+    int i = 1;
     
     foreach (Product p in products)
     {
@@ -108,8 +108,8 @@ void DisplayAllProducts(List<Product> products, List<ProductType> productTypes)
             }
         }
         
-        Console.WriteLine($"{index}. {p.Name} - ${p.Price} ({type.Title})");
-        index++;
+        Console.WriteLine($"{i}. {p.Name} - ${p.Price} ({type.Title})");
+        i++;
     }
 }
 
