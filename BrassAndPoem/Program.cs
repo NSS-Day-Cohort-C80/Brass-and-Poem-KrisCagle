@@ -1,6 +1,5 @@
 ﻿
 //create a "products" variable here to include at least five Product instances. Give them appropriate ProductTypeIds.
-using System.Formats.Tar;
 
 List <Product> products = new List<Product>()
 {
@@ -94,9 +93,24 @@ void DisplayMenu()
 void DisplayAllProducts(List<Product> products, List<ProductType> productTypes)
 {
     Console.WriteLine("All Products");
-    Console.WriteLine(string.Join ("\n", products.Select((p, i) =>
-    $"{i + 1}. {p.Name} - ${p.Price} ({productTypes.FirstOrDefault(pt => pt.Id == p.ProductTypeId)?.Title})")));
-
+    int index = 1;
+    
+    foreach (Product p in products)
+    {
+        ProductType type = null;
+        
+        foreach (ProductType pt in productTypes)
+        {
+            if (pt.Id == p.ProductTypeId)
+            {
+                type = pt;
+                break;
+            }
+        }
+        
+        Console.WriteLine($"{index}. {p.Name} - ${p.Price} ({type.Title})");
+        index++;
+    }
 }
 
 void DeleteProduct(List<Product> products, List<ProductType> productTypes)
@@ -135,7 +149,7 @@ void DeleteProduct(List<Product> products, List<ProductType> productTypes)
     }
 }
 
-    void AddProduct(List<Product> products, List<ProductType> productTypes)
+void AddProduct(List<Product> products, List<ProductType> productTypes)
 {
     Console.WriteLine("Enter the Product Name: ");
     string name = Console.ReadLine();
